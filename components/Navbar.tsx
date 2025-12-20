@@ -2,11 +2,9 @@
 import React from 'react';
 
 interface NavbarProps {
-  onToggleEdit: () => void;
-  isEditMode: boolean;
 }
 
-const Navbar: React.FC<NavbarProps> = ({ onToggleEdit, isEditMode }) => {
+const Navbar: React.FC<NavbarProps> = () => {
   const scrollToBooking = () => {
     document.getElementById('booking-section')?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -19,12 +17,6 @@ const Navbar: React.FC<NavbarProps> = ({ onToggleEdit, isEditMode }) => {
       </div>
       
       <div className="flex items-center gap-4">
-        <button 
-          onClick={onToggleEdit}
-          className={`px-4 py-1.5 rounded-full text-[9px] font-bold uppercase tracking-widest transition-all ${isEditMode ? 'bg-cyan-500 text-white shadow-lg shadow-cyan-500/20' : 'bg-white/5 text-gray-400 hover:bg-white/10'}`}
-        >
-          {isEditMode ? 'Lock Content' : 'Edit Mode'}
-        </button>
         <button 
           onClick={scrollToBooking}
           className="px-6 py-2 rounded-full border border-cyan-500/30 text-[10px] font-bold uppercase tracking-widest hover:bg-cyan-500 hover:text-white transition-all text-cyan-400"

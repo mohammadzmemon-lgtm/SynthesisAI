@@ -3,10 +3,9 @@ import React from 'react';
 import { SERVICES } from '../constants';
 
 interface ServicesProps {
-  isEditMode: boolean;
 }
 
-const Services: React.FC<ServicesProps> = ({ isEditMode }) => {
+const Services: React.FC<ServicesProps> = () => {
   const scrollToBooking = () => {
     document.getElementById('booking-section')?.scrollIntoView({ behavior: 'smooth' });
   };
@@ -15,15 +14,11 @@ const Services: React.FC<ServicesProps> = ({ isEditMode }) => {
     <section className="py-32 px-6 max-w-7xl mx-auto">
       <div className="text-center mb-24">
         <h2 
-          contentEditable={isEditMode}
-          suppressContentEditableWarning
           className="text-5xl md:text-7xl font-extrabold mb-6 italic uppercase tracking-tighter text-white"
         >
           MAXIMIZE EFFICIENCY
         </h2>
         <p 
-          contentEditable={isEditMode}
-          suppressContentEditableWarning
           className="text-gray-500 max-w-lg mx-auto text-sm uppercase tracking-widest font-medium"
         >
           Every call Every lead Every time
@@ -37,15 +32,11 @@ const Services: React.FC<ServicesProps> = ({ isEditMode }) => {
               <span className="group-hover:text-cyan-400 transition-colors">{service.icon}</span>
             </div>
             <h3 
-              contentEditable={isEditMode}
-              suppressContentEditableWarning
               className="text-2xl font-bold mb-6 tracking-tight text-white italic uppercase"
             >
               {service.title}
             </h3>
             <p 
-              contentEditable={isEditMode}
-              suppressContentEditableWarning
               className="text-gray-500 leading-relaxed text-[13px] font-medium"
             >
               {service.description}

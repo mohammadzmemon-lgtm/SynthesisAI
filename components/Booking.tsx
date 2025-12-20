@@ -2,10 +2,9 @@
 import React from 'react';
 
 interface BookingProps {
-  isEditMode: boolean;
 }
 
-const Booking: React.FC<BookingProps> = ({ isEditMode }) => {
+const Booking: React.FC<BookingProps> = () => {
   const calendlyUrl = "https://calendly.com/mohammadzmemon/demo-call?hide_landing_page_details=1&hide_gdpr_banner=1&background_color=050505&text_color=ffffff&primary_color=06b6d4"; 
 
   return (
@@ -16,8 +15,6 @@ const Booking: React.FC<BookingProps> = ({ isEditMode }) => {
           <div className="lg:col-span-5">
             <div className="text-cyan-500 font-extrabold text-xl mb-8 tracking-tighter uppercase italic">S-AI.</div>
             <h2 
-              contentEditable={isEditMode}
-              suppressContentEditableWarning
               className="text-4xl md:text-5xl font-extrabold mb-10 uppercase italic leading-tight text-white tracking-tighter"
             >
               SYNTHESIS REVIEW
@@ -33,8 +30,6 @@ const Booking: React.FC<BookingProps> = ({ isEditMode }) => {
               </p>
             </div>
             <p 
-              contentEditable={isEditMode}
-              suppressContentEditableWarning
               className="text-gray-500 leading-relaxed text-[13px] max-w-sm mb-10 font-medium"
             >
               Consult with our architects to map out your customized automation roadmap. Select an available slot on the calendar to book your free demo.

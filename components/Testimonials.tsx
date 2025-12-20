@@ -3,10 +3,9 @@ import React from 'react';
 import { TESTIMONIALS } from '../constants';
 
 interface TestimonialsProps {
-  isEditMode: boolean;
 }
 
-const Testimonials: React.FC<TestimonialsProps> = ({ isEditMode }) => {
+const Testimonials: React.FC<TestimonialsProps> = () => {
   return (
     <section className="py-32 px-6 bg-black relative overflow-hidden">
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-cyan-500/20 to-transparent"></div>
@@ -14,8 +13,6 @@ const Testimonials: React.FC<TestimonialsProps> = ({ isEditMode }) => {
       <div className="max-w-7xl mx-auto text-center">
         <p className="uppercase tracking-[0.5em] text-[10px] text-gray-500 mb-8 font-bold">TESTIMONIALS</p>
         <h2 
-          contentEditable={isEditMode}
-          suppressContentEditableWarning
           className="text-5xl md:text-7xl font-extrabold mb-32 italic uppercase text-white tracking-tighter"
         >
           WHAT OTHERS ARE SAYING
@@ -35,30 +32,22 @@ const Testimonials: React.FC<TestimonialsProps> = ({ isEditMode }) => {
                 </div>
               </div>
               <h4 
-                contentEditable={isEditMode}
-                suppressContentEditableWarning
                 className="text-xl font-bold mb-6 italic text-white tracking-tight"
               >
                 "{t.quote}"
               </h4>
               <p 
-                contentEditable={isEditMode}
-                suppressContentEditableWarning
                 className="text-gray-500 text-[13px] mb-10 leading-relaxed italic font-medium"
               >
                 "{t.content}"
               </p>
               <div className="mt-auto">
                 <p 
-                  contentEditable={isEditMode}
-                  suppressContentEditableWarning
                   className="font-bold text-[11px] uppercase tracking-[0.3em] text-gray-400"
                 >
                   {t.author}
                 </p>
                 <p 
-                  contentEditable={isEditMode}
-                  suppressContentEditableWarning
                   className="text-[9px] uppercase tracking-widest text-gray-600 mt-2 font-bold"
                 >
                   {t.role}
