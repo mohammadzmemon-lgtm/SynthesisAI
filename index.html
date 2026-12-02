@@ -151,6 +151,24 @@
     .note-line a { color: var(--cyan); }
     @media (max-width: 1000px) { .grid4 { grid-template-columns: 1fr 1fr; } }
     @media (max-width: 600px) { .grid4 { grid-template-columns: 1fr; } .vsl-fallback { padding: 22px; } }
+
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
+    .compare-col { border-radius: 22px; padding: 26px 28px; border: 1px solid var(--line); }
+    .compare-col p { font-size: 16px; }
+    .dim-col { background: rgba(255,255,255,.015); }
+    .dim-col .num { color: var(--dim); }
+    .dim-col p { color: var(--dim); }
+    .hi-col { border-color: rgba(34,211,238,.35); background: rgba(6,182,212,.06); }
+    .hi-col p { color: #e5e7eb; }
+    .day-line { margin-top: 30px; display: flex; align-items: center; gap: 10px; color: #d1d5db; font-size: 16px; }
+    .day-line b { color: var(--cyan); }
+    .sticky-cta { display: none; }
+    @media (max-width: 860px) {
+      .compare { grid-template-columns: 1fr; }
+      .sticky-cta { display: block; position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 30; text-align: center; background: var(--grad); color: #fff; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; font-size: 13px; padding: 16px; border-radius: 999px; text-decoration: none; box-shadow: 0 12px 30px -8px rgba(6,182,212,.6); transition: opacity .2s, transform .2s; }
+      .sticky-cta.off { opacity: 0; transform: translateY(20px); pointer-events: none; }
+      footer { padding-bottom: 96px; }
+    }
   </style>
 </head>
 <body>
@@ -250,6 +268,11 @@
           <div class="card"><h3>Estimates on your calendar</h3><p>Leads get booked and confirmed for you. You just show up.</p></div>
           <div class="card"><h3>No estimate left hanging</h3><p>Every quote gets followed up until it's a yes or a clear no, and old ones get a second look.</p></div>
         </div>
+        <div class="compare">
+          <div class="compare-col dim-col"><div class="num">MOST "GUARANTEED LEADS"</div><p>A name and a phone number. Maybe shared with three other contractors. You chase it.</p></div>
+          <div class="compare-col hi-col"><div class="num">WHAT WE COUNT</div><p>A homeowner in your area who wants a quote, booked on your calendar and confirmed. That's the only thing our number counts.</p></div>
+        </div>
+        <div class="center mt-cta"><a class="btn" href="#book">See where your jobs slip <span aria-hidden="true">→</span></a></div>
       </div>
     </section>
 
@@ -264,6 +287,7 @@
           <div class="card slot"><div class="num">FOUNDING CLIENT 02</div><h3>Spot open</h3><p>Real numbers only, shared with your OK.</p></div>
           <div class="card slot"><div class="num">FOUNDING CLIENT 03</div><h3>Spot open</h3><p>When these fill, the founding offer closes.</p></div>
         </div>
+        <p class="day-line"><span class="dot"></span> Day <b id="dayn">1</b> of 90, building Synthesis in public.</p>
         <p class="note-line">Follow the build day by day on <a href="https://www.instagram.com/synthesisai__/" target="_blank" rel="noopener">Instagram @synthesisai__</a>.</p>
       </div>
     </section>
@@ -373,6 +397,8 @@
     </section>
   </main>
 
+  <a class="sticky-cta" id="sticky-cta" href="#book">Book your free audit →</a>
+
   <footer>
     <div class="wrap">
       <span>© <span id="yr">2026</span> Synthesis</span>
@@ -391,6 +417,21 @@
         : '<iframe src="' + src + '" title="Watch: how Synthesis works" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
       frame.hidden = false;
       document.getElementById('vsl-fallback').hidden = true;
+    })();
+  </script>
+  <script>
+    (function () {
+      var start = new Date('2026-12-02T00:00:00-05:00');
+      var d = Math.floor((Date.now() - start) / 86400000) + 1;
+      var el = document.getElementById('dayn');
+      if (d >= 1 && d <= 90) el.textContent = d; else el.parentNode.hidden = true;
+      var cta = document.getElementById('sticky-cta'), hero = document.querySelector('.hero .btn'), book = document.getElementById('book');
+      function upd() {
+        var past = hero.getBoundingClientRect().bottom < 0;
+        var r = book.getBoundingClientRect(), atBook = r.top < innerHeight && r.bottom > 0;
+        cta.classList.toggle('off', !past || atBook);
+      }
+      addEventListener('scroll', upd, { passive: true }); upd();
     })();
   </script>
   <script src="https://link.msgsndr.com/js/form_embed.js" async></script>
