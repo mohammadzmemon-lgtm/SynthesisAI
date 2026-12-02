@@ -1,7 +1,0 @@
-{
-  "name": "BOOM",
-  "description": "High-precision AI automation and cognitive systems for modern enterprises.",
-  "requestFramePermissions": [
-    "microphone"
-  ]
-}

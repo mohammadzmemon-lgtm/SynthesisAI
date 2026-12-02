@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://synthesisaihq.com/sitemap.xml
