@@ -191,7 +191,7 @@
         <p class="sub">We find what's keeping your business from more jobs, and we fix it. We set a number of booked estimates together. You pay nothing for our work until we hit it.</p>
 
         <!-- VSL: paste the video's embed URL (YouTube/Vimeo/Loom/GHL) into data-src. Empty = shows the text version below instead. -->
-        <div class="vsl" id="vsl" data-src="">
+        <div class="vsl" id="vsl" data-src="/vsl.mp4">
           <div class="vsl-frame" id="vsl-frame" hidden></div>
           <div class="vsl-fallback" id="vsl-fallback">
             <div class="vsl-tag">The short version</div>
@@ -413,7 +413,7 @@
       if (!src) return;
       var frame = document.getElementById('vsl-frame');
       frame.innerHTML = /\.(mp4|webm|mov)(\?|$)/i.test(src)
-        ? '<video src="' + src + '" controls playsinline preload="metadata"></video>'
+        ? '<video src="' + src + '" poster="/vsl-poster.jpg" controls playsinline preload="metadata"></video>'
         : '<iframe src="' + src + '" title="Watch: how Synthesis works" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
       frame.hidden = false;
       document.getElementById('vsl-fallback').hidden = true;
