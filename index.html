@@ -147,13 +147,18 @@
     .vsl { max-width: 820px; margin: 40px auto 36px; border-radius: 22px; overflow: hidden; border: 1px solid rgba(34,211,238,.25); box-shadow: 0 30px 80px -20px rgba(6,182,212,.35); background: #05090d; }
     .vsl-frame { position: relative; aspect-ratio: 16 / 9; }
     .vsl-frame iframe, .vsl-frame video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .vsl-sound, .vsl-end { position: absolute; border: 0; font: inherit; font-weight: 800; color: #04222a; background: #38d6ee; border-radius: 999px; cursor: pointer; text-decoration: none; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+    .vsl-sound { right: 14px; top: 14px; font-size: 15px; padding: 11px 18px; }
+    .vsl-sound::before { content: ""; position: absolute; inset: -14px; }
+    .vsl-end { left: 5%; top: 48%; width: 31%; height: 15%; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: clamp(11px, 2.4vw, 20px); white-space: nowrap; }
+    .vsl-sound[hidden], .vsl-end[hidden] { display: none; }
     .vsl-fallback { text-align: left; padding: 30px 32px; }
     .vsl-tag { color: var(--cyan); font-size: 11px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; margin-bottom: 14px; }
     .vsl-fallback ol { margin: 0; padding-left: 22px; display: grid; gap: 12px; color: var(--muted); font-size: 16px; }
     .vsl-fallback b { color: #fff; }
     .tel { color: var(--cyan); font-weight: 700; text-decoration: none; white-space: nowrap; }
     .hero .note a { text-decoration: none; }
-    @media (max-width: 600px) { .vsl-fallback { padding: 22px; } }
+    @media (max-width: 600px) { .vsl-fallback { padding: 22px; } .vsl-sound { font-size: 12px; padding: 8px 13px; right: 10px; top: 10px; } }
 
     .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
     .compare-col { border-radius: 22px; padding: 26px 28px; border: 1px solid var(--line); }
@@ -194,7 +199,7 @@
         <p class="note">No cost. You talk to Zain, the founder. Take it from the truck if you want.</p>
 
         <!-- VSL: paste the video's embed URL (YouTube/Vimeo/Loom/GHL) into data-src. Empty = shows the text version below instead. -->
-        <div class="vsl" id="vsl" data-src="/vsl.mp4">
+        <div class="vsl" id="vsl" data-src="/vsl.mp4?v=4">
           <div class="vsl-frame" id="vsl-frame" hidden></div>
           <div class="vsl-fallback" id="vsl-fallback">
             <div class="vsl-tag">The short version</div>
@@ -202,7 +207,7 @@
               <li><b>You're good at the work.</b> The jobs get lost before the work: the missed call, the late callback, the quote nobody chased.</li>
               <li><b>We find where you're losing them</b> on a free 30-minute call.</li>
               <li><b>We fix it and bring in more,</b> with a set number of booked estimates in 90 days.</li>
-              <li><b>You pay us nothing for our work until we hit that number.</b> 3 founding spots.</li>
+              <li><b>You pay us nothing for our work until we hit that number.</b> If we come up short, we keep working for free.</li>
             </ol>
           </div>
         </div>
@@ -390,10 +395,36 @@
       if (!src) return;
       var frame = document.getElementById('vsl-frame');
       frame.innerHTML = /\.(mp4|webm|mov)(\?|$)/i.test(src)
-        ? '<video src="' + src + '" poster="/vsl-poster.jpg" controls playsinline preload="metadata"></video>'
+        ? '<video src="' + src + '" poster="/vsl-poster.jpg?v=4" controls playsinline preload="metadata" aria-label="One-minute video: how Synthesis works"></video>' +
+          '<button class="vsl-sound" type="button" hidden>🔊 Tap for sound</button><a class="vsl-end" href="#book" hidden>Pick a time →</a>'
         : '<iframe src="' + src + '" title="Watch: how Synthesis works" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
       frame.hidden = false;
       document.getElementById('vsl-fallback').hidden = true;
+
+      // Plays silently (captions are burned in) once it's on screen; one tap restarts it with sound.
+      var v = frame.querySelector('video');
+      if (!v) return;
+      var sound = frame.querySelector('.vsl-sound'), end = frame.querySelector('.vsl-end'), preview = false;
+      function withSound() {
+        if (!preview) return;
+        preview = false; sound.hidden = true;
+        v.muted = false; v.controls = true; v.currentTime = 0; v.play();
+      }
+      sound.addEventListener('click', withSound);
+      v.addEventListener('click', function (e) { if (preview) { e.preventDefault(); withSound(); } });
+      v.addEventListener('ended', function () { sound.hidden = true; v.controls = true; preview = false; v.muted = false; end.hidden = false; });
+      v.addEventListener('play', function () { end.hidden = true; });
+      var calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
+      if (calm || !('IntersectionObserver' in window)) return;
+      var io = new IntersectionObserver(function (es) {
+        var on = es[es.length - 1].isIntersecting;
+        if (on && !preview && v.paused && v.currentTime === 0) {
+          v.muted = true; v.controls = false; preview = true;
+          var p = v.play();
+          if (p) p.then(function () { if (preview) sound.hidden = false; }, function () { preview = false; v.muted = false; v.controls = true; });
+        } else if (preview) { if (on) v.play(); else v.pause(); }
+      }, { threshold: 0.5 });
+      io.observe(v);
     })();
   </script>
   <script>
